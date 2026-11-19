@@ -29,7 +29,11 @@ worktree; never edit it from here.
   anything committed (public repo). The only real hostname allowed is `docs.jsrt.404human.dev`.
   `scripts/check-dist.mjs` enforces most of this in the output.
 - Every example runs in CI or carries a `not-run` reason. Never fake an output block.
-- Neutral theme: Starlight tokens only, no product palette — a shared design system is coming.
+- The theme is jsrt's design system (the maintainer's tokens from the jsrt-design worktree's
+  `design/theme.css`) mapped onto Starlight's variables in `src/styles/theme.css` — both themes,
+  exact oklch values. Fonts are self-hosted in `public/fonts/` (Science Gothic, Plus Jakarta Sans,
+  JetBrains Mono, OFL); the fallback faces copy the landing's metric overrides exactly so the swap
+  moves nothing.
 - Small commits on `main`; the coordinator reviews and pushes.
 
 ## Verification
