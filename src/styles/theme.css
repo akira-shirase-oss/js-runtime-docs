@@ -7,14 +7,14 @@
  */
 
 /* ---------- Fonts: the site's three families, self-hosted in public/fonts/ ----------
-   Science Gothic names things (headings, the site title); Plus Jakarta Sans sets the body;
+   Jost names things (headings, the site title); Plus Jakarta Sans sets the body;
    JetBrains Mono sets code. OFL, Latin-subset variable files — licences beside them. The three
    *Fallback faces copy the landing's metric overrides exactly, so the font swap moves nothing
    (CLS 0). */
 @font-face {
-	font-family: 'Science Gothic';
-	src: url('/fonts/science-gothic-latin-var.woff2') format('woff2');
-	font-weight: 400 800;
+	font-family: 'Jost';
+	src: url('/fonts/jost-latin-var.woff2') format('woff2');
+	font-weight: 400 700;
 	font-style: normal;
 	font-display: swap;
 }
@@ -32,13 +32,13 @@
 	font-style: normal;
 	font-display: swap;
 }
-/* Metrics measured at weight 650 (titles), 400 (text) and 400 (code) against Arial and Courier New. */
+/* Metrics measured at weight 500 (titles), 400 (text) and 400 (code) against Arial and Courier New. */
 @font-face {
-	font-family: 'Science Gothic Fallback';
+	font-family: 'Jost Fallback';
 	src: local('Arial'), local('Helvetica'), local('Liberation Sans');
-	size-adjust: 135.52%;
-	ascent-override: 80.28%;
-	descent-override: 28.63%;
+	size-adjust: 99.83%;
+	ascent-override: 107.19%;
+	descent-override: 37.56%;
 	line-gap-override: 0%;
 }
 @font-face {
@@ -60,7 +60,7 @@
 
 :root {
 	/* Type. */
-	--font-title: 'Science Gothic', 'Science Gothic Fallback', sans-serif;
+	--font-title: 'Jost', 'Jost Fallback', sans-serif;
 	--sl-font: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif;
 	--sl-font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
 
@@ -148,16 +148,16 @@ body {
 	-moz-osx-font-smoothing: grayscale;
 }
 
-/* Science Gothic names things: page titles, section headings, the site wordmark — at its real
-   variable weight 650, never a synthesised bold. */
+/* Jost names things: page titles, section headings, the site wordmark — at its real
+   variable weight 500, never a synthesised bold. */
 .site-title,
 h1#_top,
 .sl-markdown-content h1,
 .sl-markdown-content h2,
 .sl-markdown-content h3 {
 	font-family: var(--font-title);
-	font-weight: 650;
-	letter-spacing: -0.01em;
+	font-weight: 500;
+	letter-spacing: -0.025em;
 	font-synthesis: none;
 }
 .site-title {
