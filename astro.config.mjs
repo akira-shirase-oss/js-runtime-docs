@@ -31,6 +31,8 @@ export default defineConfig({
 			customCss: ['./src/styles/theme.css'],
 			head: [
 				{ tag: 'link', attrs: { rel: 'alternate', type: 'application/rss+xml', title: 'jsrt changelog', href: `${site}/changelog/rss.xml` } },
+				// Science Gothic sets every heading and the wordmark — preload it like the landing does.
+				{ tag: 'link', attrs: { rel: 'preload', href: '/fonts/science-gothic-latin-var.woff2', as: 'font', type: 'font/woff2', crossorigin: true } },
 				// An accessibility fix to Starlight's output: the search button shows "Search" and its
 				// shortcut (⌘K or Ctrl K), so its name says both, as speech input reads them (WCAG 2.5.3).
 				// Starlight swaps ⌘ for Ctrl off a Mac, sometimes after this runs, so the name follows
