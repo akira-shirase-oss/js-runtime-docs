@@ -246,6 +246,10 @@ const countArea = (area: string) => entries.filter((entry) => entry.data.areas.i
 		border-color: var(--c-primary);
 		color: var(--c-on-primary);
 	}
+	.filter[aria-pressed='true']:hover {
+		background: var(--c-primary-hover);
+		border-color: var(--c-primary-hover);
+	}
 	.filter-status {
 		margin: 0;
 		font-size: var(--sl-text-xs);

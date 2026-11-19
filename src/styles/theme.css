@@ -65,46 +65,48 @@
 	--sl-font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
 
 	/* Shape, from the theme: --radius and its steps. */
-	--radius: 0.375rem;
+	--radius: 1.15rem;
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
 	--radius-xl: calc(var(--radius) + 4px);
 
 	/* Shadows, from the theme (cards only). */
-	--shadow-xs: 0px 4px 8px -1px hsl(0 0% 10.1961% / 0.05);
-	--shadow-sm: 0px 4px 8px -1px hsl(0 0% 10.1961% / 0.1), 0px 1px 2px -2px hsl(0 0% 10.1961% / 0.1);
+	--shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+	--shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
 
-	/* The primary CTA: amber ground, black type — the theme's primary + primary-foreground. */
-	--c-primary: oklch(0.7857 0.1716 68.572);
-	--c-on-primary: oklch(0 0 0);
+	/* Filled buttons take chart-2, one step past the primary: white on the primary
+	   itself is 3.71:1, under AA for text; on chart-2 it is 5.25:1. */
+	--c-primary: oklch(0.5469 0.2507 262.8085);
+	--c-primary-hover: oklch(0.4902 0.2693 263.7106);
+	--c-on-primary: oklch(1 0 0);
 
 	--sl-content-width: 46rem;
 
 	/* ---- Light theme (design/theme.css :root) mapped onto Starlight's inverted ramp ---- */
 	--sl-color-black: oklch(1 0 0); /* background */
-	--sl-color-white: oklch(0.2686 0 0); /* foreground */
-	--sl-color-gray-1: oklch(0.2686 0 0); /* foreground */
+	--sl-color-white: oklch(0.3211 0 0); /* foreground */
+	--sl-color-gray-1: oklch(0.3211 0 0); /* foreground */
 	--sl-color-gray-2: oklch(0.5471 0.0321 263.2921); /* muted-foreground */
 	--sl-color-gray-3: oklch(0.5471 0.0321 263.2921); /* muted-foreground */
 	--sl-color-gray-4: oklch(0.9271 0.0075 260.7315); /* border */
 	--sl-color-gray-5: oklch(0.9665 0.0045 258.3247); /* secondary */
 	--sl-color-gray-6: oklch(0.9846 0.0017 247.8389); /* muted */
 	--sl-color-hairline: oklch(0.9271 0.0075 260.7315); /* border */
-	--sl-color-accent-low: oklch(0.9869 0.0214 95.2774); /* accent */
-	--sl-color-accent: oklch(0.7857 0.1716 68.572); /* primary */
-	--sl-color-accent-high: oklch(0.4910 0.1442 43.4774); /* accent-foreground: AA on white */
+	--sl-color-accent-low: oklch(0.9510 0.0267 237.5723); /* accent */
+	--sl-color-accent: oklch(0.6225 0.2041 259.9027); /* primary */
+	--sl-color-accent-high: oklch(0.3742 0.1844 263.9420); /* accent-foreground: 10.8:1 on white */
 	--sl-color-text-accent: var(--sl-color-accent-high);
 
-	/* The focus mark: accent-foreground on the white page (the amber ring alone is under AA). */
-	--c-focus: oklch(0.4910 0.1442 43.4774);
+	/* The focus mark: the theme's ring (3.71:1 on white, above the 3:1 a mark needs). */
+	--c-focus: oklch(0.6225 0.2041 259.9027);
 
-	/* Changelog cards: a surface a step off the page, warmer when open. */
+	/* Changelog cards: a surface a step off the page, bluer when open. */
 	--card-bg: oklch(0.9846 0.0017 247.8389);
-	--card-bg-hover: color-mix(in srgb, oklch(0.9846 0.0017 247.8389) 70%, oklch(0.9869 0.0214 95.2774));
-	--card-bg-open: color-mix(in srgb, oklch(0.9846 0.0017 247.8389) 45%, oklch(0.9869 0.0214 95.2774));
+	--card-bg-hover: color-mix(in srgb, oklch(0.9846 0.0017 247.8389) 70%, oklch(0.9510 0.0267 237.5723));
+	--card-bg-open: color-mix(in srgb, oklch(0.9846 0.0017 247.8389) 45%, oklch(0.9510 0.0267 237.5723));
 	--card-sheen: color-mix(in srgb, oklch(1 0 0) 40%, transparent);
-	--card-border-open: color-mix(in srgb, oklch(0.9869 0.0214 95.2774) 60%, oklch(0.7857 0.1716 68.572));
+	--card-border-open: color-mix(in srgb, oklch(0.9510 0.0267 237.5723) 60%, oklch(0.6225 0.2041 259.9027));
 	--card-muted: oklch(0.5471 0.0321 263.2921);
 	--chip-bg: oklch(0.9665 0.0045 258.3247);
 	--card-attention: color-mix(in srgb, oklch(0.6496 0.2362 26.9032) 7%, transparent);
@@ -123,19 +125,19 @@
 	--sl-color-gray-5: oklch(0.2686 0 0); /* card / secondary */
 	--sl-color-gray-6: oklch(0.2393 0 0); /* muted */
 	--sl-color-hairline: oklch(0.3715 0 0); /* border */
-	--sl-color-accent-low: oklch(0.4910 0.1442 43.4774); /* accent */
-	--sl-color-accent: oklch(0.7857 0.1716 68.572); /* primary */
-	--sl-color-accent-high: oklch(0.9277 0.1183 95.5956); /* accent-foreground */
+	--sl-color-accent-low: oklch(0.6225 0.2041 259.9027 / 0.16); /* a primary tint, not the solid accent */
+	--sl-color-accent: oklch(0.6225 0.2041 259.9027); /* primary */
+	--sl-color-accent-high: oklch(0.8820 0.0588 253.9688); /* accent-foreground */
 	--sl-color-text-accent: var(--sl-color-accent-high);
 
-	/* On the dark page the amber ring itself is the focus mark. */
-	--c-focus: oklch(0.7857 0.1716 68.572);
+	/* The ring is the primary in both themes. */
+	--c-focus: oklch(0.6225 0.2041 259.9027);
 
 	--card-bg: oklch(0.2393 0 0);
-	--card-bg-hover: color-mix(in srgb, oklch(0.2393 0 0) 70%, oklch(0.4910 0.1442 43.4774 / 0.4));
-	--card-bg-open: color-mix(in srgb, oklch(0.2393 0 0) 45%, oklch(0.4910 0.1442 43.4774 / 0.4));
+	--card-bg-hover: color-mix(in srgb, oklch(0.2393 0 0) 70%, oklch(0.6225 0.2041 259.9027 / 0.4));
+	--card-bg-open: color-mix(in srgb, oklch(0.2393 0 0) 45%, oklch(0.6225 0.2041 259.9027 / 0.4));
 	--card-sheen: color-mix(in srgb, oklch(0.9219 0 0) 6%, transparent);
-	--card-border-open: color-mix(in srgb, oklch(0.4910 0.1442 43.4774) 60%, oklch(0.7857 0.1716 68.572));
+	--card-border-open: color-mix(in srgb, oklch(0.6225 0.2041 259.9027) 60%, oklch(0.8820 0.0588 253.9688));
 	--card-muted: oklch(0.7155 0 0);
 	--chip-bg: oklch(0.2686 0 0);
 	--card-attention: color-mix(in srgb, oklch(0.6496 0.2362 26.9032) 12%, transparent);
@@ -166,7 +168,7 @@ h1#_top,
 	gap: 0.5rem;
 }
 
-/* Links read as links: underlined, in the accent ink (the amber primary is under AA on white). */
+/* Links read as links: underlined, in the accent ink (10.8:1 on white). */
 .sl-markdown-content a:not(:where(.not-content *, .card-link, .sl-link-card, [class*='sl-link'], .change-anchor)) {
 	color: var(--sl-color-accent-high);
 	text-decoration: underline;
@@ -203,7 +205,7 @@ h1#_top,
 	white-space: nowrap;
 }
 
-/* Focus is always visible: accent-foreground on white, the amber ring on dark — 2px, offset 2px. */
+/* Focus is always visible: the theme's ring in both themes — 2px, offset 2px. */
 :focus-visible {
 	outline: 2px solid var(--c-focus);
 	outline-offset: 2px;
